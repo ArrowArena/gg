@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mein Praktikumsbericht</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #202124;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #151515;
+            color: white;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #3478f6;
+            padding: 9px 15px;
+            border-radius: 6px;
+        }
+
+        iframe {
+            width: 100%;
+            flex: 1;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <strong>Mein Praktikumsbericht</strong>
+    <a href="bericht.pdf" target="_blank">PDF öffnen</a>
+</header>
+
+<iframe src="bericht.pdf"></iframe>
+
+</body>
+</html>
