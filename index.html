@@ -1,58 +1,55 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mein Praktikumsbericht</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #202124;
-            font-family: Arial, sans-serif;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            background: #151515;
-            color: white;
-            padding: 14px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header a {
-            color: white;
-            text-decoration: none;
-            background: #3478f6;
-            padding: 9px 15px;
-            border-radius: 6px;
-        }
-
-        iframe {
-            width: 100%;
-            flex: 1;
-            border: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>GitHub Datei-Explorer</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111827;
+  color: white;
+  padding: 30px;
+}
+a {
+  display: block;
+  color: #60a5fa;
+  margin: 12px 0;
+}
+</style>
 </head>
-
 <body>
 
-<header>
-    <strong>Mein Praktikumsbericht</strong>
-    <a href="Reza Mohsenian Praktikumsbericht.pdf" target="_blank">PDF öffnen</a>
-</header>
+<h1>GitHub Datei-Explorer</h1>
+<div id="files">Lade Dateien...</div>
 
-<iframe src="berichte.pdf"></iframe>
+<script>
+const owner = "DEIN-GITHUB-NAME";
+const repo = "DEIN-REPOSITORY";
+const branch = "main";
+
+async function loadFiles() {
+  const url = `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  const container = document.getElementById("files");
+  container.innerHTML = "";
+
+  data.tree
+    .filter(file => file.type === "blob")
+    .forEach(file => {
+      const link = document.createElement("a");
+      link.href = `https://github.com/${owner}/${repo}/blob/${branch}/${file.path}`;
+      link.textContent = file.path;
+      link.target = "_blank";
+      container.appendChild(link);
+    });
+}
+
+loadFiles();
+</script>
 
 </body>
 </html>
