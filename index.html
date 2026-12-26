@@ -1,55 +1,28 @@
-<!DOCTYPE html>
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>GitHub Datei-Explorer</title>
+<title>Praktikumsbericht</title>
 <style>
 body {
-  font-family: Arial, sans-serif;
+  margin: 0;
   background: #111827;
-  color: white;
-  padding: 30px;
+  font-family: Arial, sans-serif;
 }
-a {
-  display: block;
-  color: #60a5fa;
-  margin: 12px 0;
+iframe {
+  width: 100%;
+  height: 100vh;
+  border: none;
+  background: white;
 }
 </style>
 </head>
 <body>
 
-<h1>GitHub Datei-Explorer</h1>
-<div id="files">Lade Dateien...</div>
-
-<script>
-const owner = "ArrowArena";
-const repo = "gg";
-const branch = "main";
-
-async function loadFiles() {
-  const url = `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
-
-  const response = await fetch(url);
-  const data = await response.json();
-
-  const container = document.getElementById("files");
-  container.innerHTML = "";
-
-  data.tree
-    .filter(file => file.type === "blob")
-    .forEach(file => {
-      const link = document.createElement("a");
-      link.href = `https://github.com/${owner}/${repo}/blob/${branch}/${file.path}`;
-      link.textContent = file.path;
-      link.target = "_blank";
-      container.appendChild(link);
-    });
-}
-
-loadFiles();
-</script>
+<iframe
+  src="https://docs.google.com/gview?embedded=1&url=https://raw.githubusercontent.com/ArrowArena/gg/main/Reza%20Mohsenian%20Praktikumsbericht%203.pdf">
+</iframe>
 
 </body>
 </html>
